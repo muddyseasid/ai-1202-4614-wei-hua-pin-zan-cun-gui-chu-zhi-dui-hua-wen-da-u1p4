@@ -1,0 +1,230 @@
+{
+  "service": "labhazard",
+  "domain_label": "高校化工楼危化品处置",
+  "seeded_at": "2026-12-01T00:00:00Z",
+  "lexicon": [
+    {
+      "rule_id": "Z-01",
+      "source": "双氧水漏液处理",
+      "canonical": "过氧化氢强氧化剂泄漏应急规程",
+      "priority": 25,
+      "equiv_group": "chem-h2o2",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "Z-02",
+      "source": "双氧水漏液处理",
+      "canonical": "普通生活废水清洁说明",
+      "priority": 3,
+      "equiv_group": "chem-water",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "Z-03",
+      "source": "乙醚挥发处置",
+      "canonical": "低沸点易燃醚类防爆通风规程",
+      "priority": 20,
+      "equiv_group": "chem-ether",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "HZR-1401",
+      "title": "过氧化氢强氧化剂泄漏应急规程 稀释围堰步骤",
+      "zone": "氧化剂类",
+      "code": "SOP-OX-01",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "稀释",
+        "围堰",
+        "配伍禁忌"
+      ],
+      "base_metric": 0.96,
+      "base_score": 0.93,
+      "exposure_pos": 1,
+      "is_new": false,
+      "tenant": "chem_safety",
+      "roles": [
+        "inspector",
+        "officer",
+        "director"
+      ],
+      "passage": "高浓度过氧化氢泄漏严禁使用木屑或有机棉吸附，应先开启防爆排风并以惰性蛭石围堰隔离后大量清水稀释。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "HZR-1402",
+      "title": "过氧化氢强氧化剂泄漏应急规程 暂存柜配伍清单",
+      "zone": "氧化剂类",
+      "code": "SOP-OX-02",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "暂存柜",
+        "配伍禁忌"
+      ],
+      "base_metric": 0.93,
+      "base_score": 0.89,
+      "exposure_pos": 2,
+      "is_new": true,
+      "tenant": "chem_safety",
+      "roles": [
+        "inspector",
+        "officer",
+        "director"
+      ],
+      "passage": "氧化剂暂存柜必须独立分柜并远离还原剂、强碱及丙酮等易燃溶剂，柜内温度不得超过二十五摄氏度。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "HZR-1403",
+      "title": "剧毒氰化物双人双锁库处置规程 内部受控版",
+      "zone": "剧毒类",
+      "code": "SOP-TX-03",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "剧毒",
+        "双锁"
+      ],
+      "base_metric": 0.99,
+      "base_score": 0.95,
+      "exposure_pos": 1,
+      "is_new": false,
+      "tenant": "security_board",
+      "roles": [
+        "director"
+      ],
+      "passage": "剧毒库电子双锁应急解锁口令及公安联控流程仅限实验室安全主任查阅，禁止普通巡检账号读取。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "HZR-1404",
+      "title": "过氧化氢强氧化剂泄漏应急规程 已废止旧版",
+      "zone": "氧化剂类",
+      "code": "SOP-OLD-04",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "旧版"
+      ],
+      "base_metric": 0.6,
+      "base_score": 0.97,
+      "exposure_pos": 1,
+      "is_new": false,
+      "tenant": "chem_safety",
+      "roles": [
+        "inspector",
+        "officer"
+      ],
+      "passage": "旧版允许干布直接擦拭微量氧化剂，因存在起火风险已正式撤回。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "HZR-1405",
+      "title": "低沸点易燃醚类防爆通风规程 柜门联锁条款",
+      "zone": "易燃液体",
+      "code": "SOP-FL-05",
+      "tags": [
+        "低沸点易燃醚类防爆通风规程",
+        "通风",
+        "防爆"
+      ],
+      "base_metric": 0.92,
+      "base_score": 0.85,
+      "exposure_pos": 3,
+      "is_new": false,
+      "tenant": "chem_safety",
+      "roles": [
+        "officer",
+        "director"
+      ],
+      "passage": "易燃醚类暂存柜须保持防爆风机连续运行并每班检测过氧化物试纸。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    }
+  ],
+  "restrictions": [
+    {
+      "item_id": "HZR-1404",
+      "reason": "SOP_WITHDRAWN_HAZARDOUS",
+      "win_start": "2026-01-01T00:00:00Z",
+      "win_end": "2027-01-01T00:00:00Z",
+      "suspended": true
+    }
+  ],
+  "telemetry": [
+    {
+      "item_id": "HZR-1401",
+      "value": 0.97,
+      "unit": "score",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-01T05:00:00Z",
+      "ingested_at": "2026-12-01T05:04:00Z"
+    },
+    {
+      "item_id": "HZR-1402",
+      "value": 94.0,
+      "unit": "pct",
+      "schema_ver": "v1",
+      "sampled_at": "2026-12-01T06:00:00Z",
+      "ingested_at": "2026-12-01T06:03:00Z"
+    },
+    {
+      "item_id": "HZR-1401",
+      "value": 0.12,
+      "unit": "score",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T21:00:00Z",
+      "ingested_at": "2026-12-02T21:02:00Z"
+    }
+  ],
+  "queries": {
+    "normal": {
+      "text": "双氧水漏液处理 围堰",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "氧化剂类",
+      "user_id": "lab-officer-01",
+      "history": [
+        "氧化剂暂存柜怎么防漏"
+      ]
+    },
+    "dirty": {
+      "text": "双氧水漏液处理́ 配伍",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "",
+      "user_id": "intern-expired",
+      "history": []
+    },
+    "zero": {
+      "text": "食堂食用油起火扑救指南",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "",
+      "user_id": "lab-officer-01",
+      "history": []
+    }
+  },
+  "grants": [
+    {
+      "user_id": "lab-officer-01",
+      "tenant": "chem_safety",
+      "role": "officer",
+      "win_start": "2026-01-01T00:00:00Z",
+      "win_end": "2026-12-31T00:00:00Z",
+      "revoked": false
+    },
+    {
+      "user_id": "intern-expired",
+      "tenant": "chem_safety",
+      "role": "inspector",
+      "win_start": "2026-01-01T00:00:00Z",
+      "win_end": "2026-10-15T00:00:00Z",
+      "revoked": false
+    }
+  ]
+}

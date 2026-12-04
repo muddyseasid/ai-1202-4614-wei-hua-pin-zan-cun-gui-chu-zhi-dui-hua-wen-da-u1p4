@@ -1,0 +1,89 @@
+{
+  "service": "labhazard",
+  "dirty_batch_id": "hzr-dirty-batch-01",
+  "valid_batch_id": "hzr-valid-batch-01",
+  "normal_query": {
+    "text": "双氧水漏液处理 围堰",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "氧化剂类",
+    "user_id": "lab-officer-01",
+    "history": [
+      "氧化剂暂存柜怎么防漏"
+    ]
+  },
+  "dirty_query": {
+    "text": "双氧水漏液处理́ 配伍",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "",
+    "user_id": "intern-expired",
+    "history": []
+  },
+  "zero_query": {
+    "text": "食堂食用油起火扑救指南",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "",
+    "user_id": "lab-officer-01",
+    "history": []
+  },
+  "stage_valid_rows": [
+    {
+      "item_id": "HZR-1406",
+      "title": "过氧化氢强氧化剂泄漏应急规程 废液中和接收",
+      "zone": "氧化剂类",
+      "code": "SOP-OX-06",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "废液",
+        "中和"
+      ],
+      "base_metric": 0.95,
+      "base_score": 0.9,
+      "exposure_pos": 2,
+      "is_new": true,
+      "tenant": "chem_safety",
+      "roles": [
+        "inspector",
+        "officer",
+        "director"
+      ],
+      "passage": "稀释后的过氧化氢冲洗液须导入专用还原中和槽，确认过氧化物试纸阴性后方可转运。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    }
+  ],
+  "stage_rows": [
+    {
+      "item_id": "HZR-1406",
+      "title": "过氧化氢强氧化剂泄漏应急规程 废液中和接收",
+      "zone": "氧化剂类",
+      "code": "SOP-OX-06",
+      "tags": [
+        "过氧化氢强氧化剂泄漏应急规程",
+        "废液",
+        "中和"
+      ],
+      "base_metric": 0.95,
+      "base_score": 0.9,
+      "exposure_pos": 2,
+      "is_new": true,
+      "tenant": "chem_safety",
+      "roles": [
+        "inspector",
+        "officer",
+        "director"
+      ],
+      "passage": "稀释后的过氧化氢冲洗液须导入专用还原中和槽，确认过氧化物试纸阴性后方可转运。",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "HZR-BAD",
+      "title": "",
+      "zone": "",
+      "code": "",
+      "tags": [],
+      "base_metric": -2.0,
+      "base_score": 0.2
+    }
+  ]
+}

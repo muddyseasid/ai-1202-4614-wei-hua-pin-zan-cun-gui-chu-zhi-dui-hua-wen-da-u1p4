@@ -1,0 +1,68 @@
+{
+  "service": "labhazard",
+  "title": "危化品暂存柜处置对话问答",
+  "actor": "高校化工楼安全巡检员",
+  "mode": "dialog_rag",
+  "http": {
+    "host": "0.0.0.0",
+    "port": 18253,
+    "endpoint": "/api/v1/guidance"
+  },
+  "storage": {
+    "engine": "sqlite3-wal",
+    "env_var": "LABHAZARD_DB_PATH",
+    "default_path": "data/labhazard_ledger.sqlite3"
+  },
+  "domain_schema": {
+    "zone_field": "hazard_class",
+    "metric_name": "review_confidence",
+    "metric_unit": "score",
+    "alt_unit": "pct",
+    "alt_scale": 0.01,
+    "result_field": "sop_citations"
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "package": "hazard_dialog",
+      "title": "试剂别称与对话补全",
+      "entry": "lexicon"
+    },
+    {
+      "id": "M2",
+      "package": "sop_repository",
+      "title": "应急规程增量与撤回",
+      "entry": "stage/publish/restore"
+    },
+    {
+      "id": "M3",
+      "package": "role_permission_gate",
+      "title": "岗位密级与有效期校验",
+      "entry": "restrictions"
+    },
+    {
+      "id": "M4",
+      "package": "chunk_recall",
+      "title": "配伍条款双路召回",
+      "entry": "guidance"
+    },
+    {
+      "id": "M5",
+      "package": "revision_tracker",
+      "title": "修订生效双时点监测",
+      "entry": "telemetry"
+    },
+    {
+      "id": "M6",
+      "package": "citation_composer",
+      "title": "带出处应急答复合编",
+      "entry": "guidance"
+    },
+    {
+      "id": "M7",
+      "package": "qa_audit_store",
+      "title": "问答会话版本失效校验",
+      "entry": "receipt/feedback"
+    }
+  ]
+}

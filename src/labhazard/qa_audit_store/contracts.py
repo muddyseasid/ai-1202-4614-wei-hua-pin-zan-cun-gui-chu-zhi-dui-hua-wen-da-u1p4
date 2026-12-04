@@ -50,6 +50,9 @@ class HazardSopReceiptCheck:
     hzr_mismatched: Tuple[str, ...] = field(default_factory=tuple)
     hzr_bound_ed: Dict[str, int] = field(default_factory=dict)
     hzr_live_ed: Dict[str, int] = field(default_factory=dict)
+    hzr_affected_ids: Tuple[str, ...] = field(default_factory=tuple)
+    hzr_intact_ids: Tuple[str, ...] = field(default_factory=tuple)
+    hzr_item_reasons: Dict[str, str] = field(default_factory=dict)
 
     def serialize_hzr_check(self) -> Dict[str, Any]:
         return {
@@ -59,4 +62,7 @@ class HazardSopReceiptCheck:
             "mismatched_slots": list(self.hzr_mismatched),
             "bound_editions": dict(self.hzr_bound_ed),
             "live_editions": dict(self.hzr_live_ed),
+            "affected_citation_ids": list(self.hzr_affected_ids),
+            "intact_citation_ids": list(self.hzr_intact_ids),
+            "citation_reasons": dict(self.hzr_item_reasons),
         }

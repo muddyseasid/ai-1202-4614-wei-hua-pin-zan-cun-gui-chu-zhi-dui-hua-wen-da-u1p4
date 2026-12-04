@@ -108,6 +108,8 @@ class HazardQaPipeline:
                 "experiment_arm": plan_data["experiment_arm"],
                 "breaker_tripped": plan_data["breaker_tripped"],
                 "breaker_reason": plan_data["breaker_reason"],
+                "admissible_citation_ids": plan_data["admissible_citation_ids"],
+                "doubtful_citation_ids": plan_data["doubtful_citation_ids"],
                 "grounded_answer": plan_data["grounded_answer"],
                 "query_analysis": parsed.serialize_hzr_query(),
                 "visibility": visibility.serialize_hzr_visibility(),

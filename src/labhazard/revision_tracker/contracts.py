@@ -38,6 +38,10 @@ class HazardSopResolvedSignal:
     hzr_schema_ver: str
     hzr_fb_reason: str = ""
     hzr_decay: float = 1.0
+    hzr_review_conf: float = 0.0
+    hzr_support: float = 0.0
+    hzr_trust_band: str = "HZR_TRUST_OBSERVABLE"
+    hzr_doubtful: bool = False
 
     def serialize_hzr_signal(self) -> Dict[str, Any]:
         return {
@@ -49,6 +53,10 @@ class HazardSopResolvedSignal:
             "schema_ver": self.hzr_schema_ver,
             "fallback_reason": self.hzr_fb_reason,
             "decay_factor": round(self.hzr_decay, 6),
+            "review_confidence": round(self.hzr_review_conf, 6),
+            "trust_support": round(self.hzr_support, 6),
+            "trust_band": self.hzr_trust_band,
+            "doubtful": self.hzr_doubtful,
         }
 
 

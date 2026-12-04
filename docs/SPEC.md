@@ -28,14 +28,14 @@
 - `GET /healthz` → `200 OK`：返回 WAL 模式、各表计数、四维世代与熔断状态。
 - `GET /routes` → `200 OK`：返回全部已注册路由清单。
 - `GET /api/v1/editions` → `200 OK`：返回当前四维世代号与有效 Schema。
-- `GET|POST /api/v1/guidance` → `200 OK`：执行主查询，返回 `sop_citations`、词典解析、可见性决策、召回轨迹、遥测摘要及绑定世代的 `receipt`。
+- `GET|POST /api/v1/guidance` → `200 OK`：执行主查询，返回 `sop_citations`、词典解析、可见性决策、召回轨迹、遥测摘要及绑定世代的 `receipt`。每条引文含 `trust`（`support` 可信支撑分、`band` 档位、`doubtful` 存疑、`admissible` 可采信）；顶层另返回 `admissible_citation_ids` 与 `doubtful_citation_ids`，熔断时 `outcome_code=HZR_BREAKER_TRIPPED_PARTIAL_GUIDANCE` 并在 `grounded_answer` 注明可采信/存疑清单。
 - `POST /api/v1/lexicon` → `200 OK` / `400 Bad Request`：写入或更新词典规则并递增 `lexicon` 世代。
 - `POST /api/v1/catalog/stage` → `200 OK`：校验待发布批次，合法行写入暂存表，非法行原样返回至 `rejected`。
 - `POST /api/v1/catalog/publish` → `200 OK` / `409 Conflict`：校验 `expected_generation` 乐观锁后签发新世代。
 - `POST /api/v1/catalog/restore` → `200 OK` / `409 Conflict`：按历史快照恢复主目录并继续递增目录世代号，保留独立禁售约束。
 - `POST /api/v1/restrictions` / `POST /api/v1/grants` / `POST /api/v1/telemetry` → `200 OK`：分别推进 `restriction` / `telemetry` 世代。
-- `GET /api/v1/receipts/<receipt_id>` → `200 OK`（有效） / `409 Conflict`（世代已漂移） / `404 Not Found`。
-- `POST /api/v1/receipts/<receipt_id>/feedback` → `200 OK` / `409 Conflict`（陈旧回执拦截）。
+- `GET /api/v1/receipts/<receipt_id>` → `200 OK`（有效，含 `affected_citation_ids`/`intact_citation_ids`/`citation_reasons`） / `409 Conflict`（世代漂移且至少一条引文被撤回、出窗或失去复核支持） / `404 Not Found`。词典漂移全局失效；目录/限制/遥测漂移按引文级别判定，未受影响回执仍返回 200（`reason_code=HZR_RECEIPT_VALID_CITATIONS_INTACT`）。
+- `POST /api/v1/receipts/<receipt_id>/feedback` → `200 OK` / `409 Conflict`（陈旧或引文失效回执拦截）。
 
 ## 4. CLI 子命令约定
 

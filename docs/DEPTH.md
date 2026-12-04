@@ -32,3 +32,7 @@
 | TRAP-50 | 监测实验分组流量配比偏斜（SRM）及异常失败率，超阈值立即触发护栏告警与熔断 | `src/labhazard/revision_tracker/audit_signals.py` | `tests/test_revision_tracker.py::TestHazardSopTelemetry::test_srm_guardrail_breach_detection` |
 | TRAP-53 | 上游词典、目录、禁售或遥测任一变更均推进对应世代位并向回执与审计模块实时传播 | `src/labhazard/qa_audit_store/service.py` | `tests/test_qa_audit_store.py::TestHazardSopAudit::test_edition_vector_propagation` |
 | TRAP-54 | 脏查询、空白字符或过期凭据进入请求链时优雅退化并返回清晰可观测状态，不崩溃 | `src/labhazard/hazard_dialog/service.py` | `tests/test_hazard_dialog.py::TestHazardSopLexicon::test_dirty_query_graceful_degradation` |
+| TRAP-61 | 复核置信度随实测读数骤降并按时间半衰期衰减，融合为可信支撑分参与引用排序，存疑条文下沉但仍随答复返回 | `src/labhazard/revision_tracker/audit_signals.py`, `src/labhazard/citation_composer/answer_grounding.py` | `tests/test_h2o2_scenario.py::TestH2O2LeakScenario::test_confidence_plunge_marks_doubtful_but_keeps_guidance` |
+| TRAP-62 | 采样或到达晚于查询时刻的读数、以及未进入生效窗的修订稿一律不进入当次检索（点时刻隔离） | `src/labhazard/revision_tracker/audit_signals.py`, `src/labhazard/role_permission_gate/lab_acl.py` | `tests/test_h2o2_scenario.py::TestH2O2LeakScenario::test_late_arriving_reading_does_not_leak_into_past_query` |
+| TRAP-63 | 熔断（手动开关或 SRM/失败率护栏）不清空召回，答复显式列出仍可采信与存疑引文清单 | `src/labhazard/citation_composer/service.py` | `tests/test_h2o2_scenario.py::TestH2O2LeakScenario::test_breaker_reports_which_citations_remain_admissible` |
+| TRAP-64 | 回执核验下沉到引文级别：高危撤回或失去复核支持仅失效引用该条文的回执，未受影响回执照常通过 | `src/labhazard/qa_audit_store/session_guard.py` | `tests/test_h2o2_scenario.py::TestH2O2LeakScenario::test_receipt_invalidated_only_for_withdrawn_citation` |

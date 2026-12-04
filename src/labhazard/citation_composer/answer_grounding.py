@@ -44,15 +44,31 @@ def hzr_select_entries(
     hzr_smap: Dict[str, HazardSopResolvedSignal],
     hzr_limit: int,
 ) -> Tuple[List[HazardSopRankedEntry], str]:
-    hzr_lgs = [(h.hzr_rrf * 30.0) + hzr_imap[h.sop_id].hzr_base_score for h in hzr_hits]
+    # 复核置信度与读数衰减通过 trust_support 影响引用排序：
+    # 召回相关性（RRF + 目录基线分）保留，再叠加 0~1 的可信支撑分作为重排因子。
+    hzr_scored: List[Tuple[float, float, str]] = []
+    for hzr_hit in hzr_hits:
+        hzr_sig = hzr_smap[hzr_hit.sop_id]
+        hzr_rel = (hzr_hit.hzr_rrf * 30.0) + hzr_imap[hzr_hit.sop_id].hzr_base_score
+        hzr_final = hzr_rel * (0.45 + 0.55 * max(0.0, min(1.0, hzr_sig.hzr_support)))
+        hzr_scored.append((hzr_final, hzr_rel, hzr_hit.sop_id))
+    hzr_scored.sort(key=lambda t: (-t[0], t[2]))
+    hzr_top = hzr_scored[:hzr_limit]
+    hzr_lgs = [t[0] for t in hzr_top]
     hzr_prs = hzr_stable_softmax(hzr_lgs, hzr_temp=1.0)
     hzr_res: List[HazardSopRankedEntry] = []
     hzr_ans: List[str] = []
-    for hzr_idx, hzr_hit in enumerate(hzr_hits[:hzr_limit]):
-        sop_chunk = hzr_imap[hzr_hit.sop_id]
-        hzr_sig = hzr_smap[hzr_hit.sop_id]
+    for hzr_idx, (hzr_final, _hzr_rel, hzr_iid) in enumerate(hzr_top):
+        hzr_hit = next(h for h in hzr_hits if h.sop_id == hzr_iid)
+        sop_chunk = hzr_imap[hzr_iid]
+        hzr_sig = hzr_smap[hzr_iid]
         hzr_pass = str(sop_chunk.hzr_meta.get("passage", sop_chunk.sopdoc_title))
         hzr_qt, hzr_qs, hzr_qe = hzr_extract_verbatim_quote(hzr_pass, hzr_hit.hzr_matched)
+        hzr_reason = "HZR_GROUNDED_CITATION"
+        if hzr_sig.hzr_doubtful:
+            hzr_reason = "HZR_DOUBTFUL_REVIEW_SUPPORT"
+        elif hzr_sig.hzr_src_kind == "catalog_fallback":
+            hzr_reason = "HZR_CATALOG_FALLBACK_CITATION"
         if hzr_qt and hzr_pass[hzr_qs:hzr_qe] == hzr_qt:
             hzr_ans.append(f"[{sop_chunk.sop_id}] {hzr_qt}")
         hzr_res.append(
@@ -60,15 +76,21 @@ def hzr_select_entries(
                 sop_id=sop_chunk.sop_id,
                 sopdoc_title=sop_chunk.sopdoc_title,
                 hazard_class=sop_chunk.hazard_class,
-                hzr_score=hzr_lgs[hzr_idx],
+                hzr_score=hzr_final,
                 hzr_prob=hzr_prs[hzr_idx],
                 hzr_sig_val=hzr_sig.hzr_canon_val,
                 hzr_sig_src=hzr_sig.hzr_src_kind,
                 hzr_fb_reason=hzr_sig.hzr_fb_reason,
-                hzr_dec_reason="HZR_GROUNDED_CITATION",
+                hzr_dec_reason=hzr_reason,
                 hzr_quote=hzr_qt,
                 hzr_qstart=hzr_qs,
                 hzr_qend=hzr_qe,
+                hzr_review_conf=hzr_sig.hzr_review_conf,
+                hzr_decay=hzr_sig.hzr_decay,
+                hzr_support=hzr_sig.hzr_support,
+                hzr_trust_band=hzr_sig.hzr_trust_band,
+                hzr_doubtful=hzr_sig.hzr_doubtful,
+                hzr_admissible=not hzr_sig.hzr_doubtful,
             )
         )
     return hzr_res, " ; ".join(hzr_ans)

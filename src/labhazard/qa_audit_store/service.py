@@ -114,7 +114,14 @@ class HazardSopAuditService:
         if hzr_slip is None:
             return HazardSopReceiptCheck(hzr_receipt_id=hzr_receipt_id, hzr_valid=False, hzr_block_reason="HZR_RECEIPT_NOT_FOUND")
         hzr_live = self.read_hzr_editions()
-        return hzr_compare_editions(hzr_receipt_id, hzr_slip.hzr_editions, hzr_live)
+        return hzr_compare_editions(
+            hzr_receipt_id,
+            hzr_slip.hzr_editions,
+            hzr_live,
+            hzr_conn=self._hzr_conn,
+            hzr_citation_ids=hzr_slip.hzr_item_ids,
+            hzr_evaluated_at=hzr_slip.hzr_issued_at,
+        )
 
     def submit_hzr_feedback(self, hzr_receipt_id: str, hzr_note: str, hzr_at: str) -> Dict[str, Any]:
         hzr_chk = self.verify_hzr_receipt(hzr_receipt_id)

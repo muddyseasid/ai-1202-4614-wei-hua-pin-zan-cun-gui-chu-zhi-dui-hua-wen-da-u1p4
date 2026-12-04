@@ -86,6 +86,10 @@ def load_hzr_baseline_seed(
         for row in payload.get("items", []):
             extra = dict(row.get("extra_meta", {}))
             tags = list(row.get("tags", []))
+            # 保留正文章节、租户与岗位角色等非结构化元数据，供引文定位与岗位密级校验使用。
+            for hzr_mk in ("passage", "tenant", "roles"):
+                if hzr_mk in row and hzr_mk not in extra:
+                    extra[hzr_mk] = row[hzr_mk]
             conn.execute(
                 "INSERT OR REPLACE INTO hzr_active_sopdocs "
                 "(sop_id, sopdoc_title, hazard_class, sopdoc_code, sopdoc_tags_json, review_confidence, "

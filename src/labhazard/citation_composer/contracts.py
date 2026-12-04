@@ -19,6 +19,12 @@ class HazardSopRankedEntry:
     hzr_qstart: int = -1
     hzr_qend: int = -1
     hzr_members: Tuple[str, ...] = field(default_factory=tuple)
+    hzr_review_conf: float = 0.0
+    hzr_decay: float = 1.0
+    hzr_support: float = 0.0
+    hzr_trust_band: str = "HZR_TRUST_OBSERVABLE"
+    hzr_doubtful: bool = False
+    hzr_admissible: bool = True
 
     def serialize_hzr_entry(self) -> Dict[str, Any]:
         hzr_out: Dict[str, Any] = {
@@ -32,6 +38,14 @@ class HazardSopRankedEntry:
                 "unit": "score",
                 "source": self.hzr_sig_src,
                 "fallback_reason": self.hzr_fb_reason,
+                "review_confidence": round(self.hzr_review_conf, 6),
+                "decay_factor": round(self.hzr_decay, 6),
+            },
+            "trust": {
+                "support": round(self.hzr_support, 6),
+                "band": self.hzr_trust_band,
+                "doubtful": self.hzr_doubtful,
+                "admissible": self.hzr_admissible,
             },
             "decision_reason": self.hzr_dec_reason,
             "ood_rejected": self.hzr_ood,
@@ -58,6 +72,8 @@ class HazardSopRankingPlan:
     hzr_tripped: bool = False
     hzr_trip_msg: str = ""
     hzr_answer: str = ""
+    hzr_admissible_ids: Tuple[str, ...] = field(default_factory=tuple)
+    hzr_doubtful_ids: Tuple[str, ...] = field(default_factory=tuple)
 
     def serialize_hzr_plan(self) -> Dict[str, Any]:
         return {
@@ -67,5 +83,7 @@ class HazardSopRankingPlan:
             "experiment_arm": self.hzr_exp_arm,
             "breaker_tripped": self.hzr_tripped,
             "breaker_reason": self.hzr_trip_msg,
+            "admissible_citation_ids": list(self.hzr_admissible_ids),
+            "doubtful_citation_ids": list(self.hzr_doubtful_ids),
             "grounded_answer": self.hzr_answer,
         }
